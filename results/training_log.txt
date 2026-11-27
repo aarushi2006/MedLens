@@ -1,0 +1,15 @@
+postoperative_aki AUC 0.8591 F1 0.4627
+aki_progression14 AUC 0.6157 F1 0.2739
+dialysis14 AUC 0.5381 F1 0.0164
+death14 AUC 0.6456 F1 0.214
+primary_outcome AUC 0.6282 F1 0.3229
+Death_28D AUC 0.7864 F1 0.7975
+Death_90D AUC 0.757 F1 0.8378
+                stage            target                        model  features  train  test  test_positive  threshold  selection_ap  selection_auc  roc_auc  average_precision  accuracy  precision   recall       f1    brier  tn  fp  fn  tp
+        1 - Early AKI postoperative_aki          Logistic Regression        23   3161   791             59   0.229424      0.361973       0.829355 0.859116           0.441369  0.908976   0.413333 0.525424 0.462687 0.053209 688  44  28  31
+2 - AKI complications aki_progression14 Weighted Logistic Regression        10   2802   601             81   0.545289      0.166336       0.537999 0.615681           0.190535  0.708819   0.206250 0.407407 0.273859 0.237657 393 127  48  33
+2 - AKI complications        dialysis14          Logistic Regression        10   2802   601              6   0.020839      0.053841       0.756338 0.538095           0.012667  0.800333   0.008621 0.166667 0.016393 0.010034 480 115   5   1
+2 - AKI complications           death14 Weighted Logistic Regression        10   2802   601             59   0.570854      0.226116       0.682832 0.645631           0.162550  0.718802   0.147436 0.389831 0.213953 0.233585 409 133  36  23
+2 - AKI complications   primary_outcome Weighted Logistic Regression        10   2802   601            115   0.339151      0.269209       0.569047 0.628189           0.257551  0.211314   0.193162 0.982609 0.322857 0.238935  14 472   2 113
+   3 - CRRT mortality         Death_28D Weighted Logistic Regression        33    915   229            142   0.228575      0.850672       0.776089 0.786385           0.842864  0.711790   0.706522 0.915493 0.797546 0.190398  33  54  12 130
+   3 - CRRT mortality         Death_90D          Logistic Regression        33    915   229            164   0.302648      0.898544       0.791028 0.757036           0.878795  0.737991   0.752427 0.945122 0.837838 0.168724  14  51   9 155

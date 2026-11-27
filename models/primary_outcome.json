@@ -1,0 +1,43 @@
+{
+  "stage": "2 - AKI complications",
+  "target": "primary_outcome",
+  "features": [
+    "age_int",
+    "femalesex",
+    "hospital",
+    "ckd_pmhx",
+    "chf_pmhx",
+    "dm_pmhx",
+    "htn_pmhx",
+    "cirrhosis_pmhx",
+    "baseline_creat",
+    "age_over_90"
+  ],
+  "categorical": [
+    "hospital"
+  ],
+  "threshold": 0.33915065695890406,
+  "example": {
+    "age_int": 71.0,
+    "femalesex": 0.0,
+    "hospital": 1,
+    "ckd_pmhx": 0.0,
+    "chf_pmhx": 0.0,
+    "dm_pmhx": 0.0,
+    "htn_pmhx": 1.0,
+    "cirrhosis_pmhx": 0.0,
+    "baseline_creat": 1.17,
+    "age_over_90": 0.0
+  },
+  "options": {
+    "hospital": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "weighted": true
+}
