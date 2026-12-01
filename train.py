@@ -18,7 +18,7 @@ def vital_cohort():
     d=pd.read_csv(DATA/'clinical_data.csv')
     d['age']=pd.to_numeric(d.age.replace('>89',90),errors='coerce')
     l=pd.read_csv(DATA/'lab_data.csv',usecols=['caseid','dt','name','result'])
-    l=l[l.name.eq('cr')].merge(d[['caseid','opend','preop_cr']],on='caseid')
+    l  =l[l.name.eq('cr')].merge(d[['caseid','opend','preop_cr']],on='caseid')
     l['result']=pd.to_numeric(l.result,errors='coerce')
     l=l[(l.result>0)&(l.dt>l.opend)&(l.dt<=l.opend+7*86400)]
     l['event']=((l.dt<=l.opend+2*86400)&(l.result-l.preop_cr>=.3-1e-8))|(l.result>=1.5*l.preop_cr)
@@ -29,7 +29,8 @@ def vital_cohort():
 
 def pipeline(features,categorical,weighted):
     numeric=[c for c in features if c not in categorical]
-    pre=ColumnTransformer([('numeric',Pipeline([('impute',SimpleImputer(strategy='median')),('scale',StandardScaler())]),numeric),('category',Pipeline([('impute',SimpleImputer(strategy='most_frequent')),('encode',OneHotEncoder(handle_unknown='ignore'))]),categorical)])
+    pre=ColumnTransformer([('numeric',Pipeline([('impute',SimpleImputer(strategy='median'))
+                                                ,('scale',StandardScaler())]),numeric),('category',Pipeline([('impute',SimpleImputer(strategy='most_frequent')),('encode',OneHotEncoder(handle_unknown='ignore'))]),categorical)])
     return Pipeline([('preprocess',pre),('classifier',LogisticRegression(C=1.0,class_weight='balanced' if weighted else None,max_iter=2000,random_state=42))])
 
 def threshold(y,p):
