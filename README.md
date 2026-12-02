@@ -47,6 +47,6 @@ See `results/comparison.csv` for all metrics, thresholds and confusion counts, `
 - `models/`: seven serialized Logistic Regression pipelines and input specifications
 - `results/`: measured results, predictions and figures
 
-## Viva summary
+## Deployed Model
+https://medlens-ka5bhatjfnrgb5akmhhddv.streamlit.app/
 
-We use the same simple algorithm for three independent clinical contexts: preoperative AKI risk, complications after AKI, and mortality at CRRT initiation. We compare weighted and unweighted Logistic Regression because imbalance differs by task. Patient-grouped splitting prevents patient overlap in VitalDB. We use only information available at the intended prediction time, and acknowledge the limitations of approximate labels, different cohorts, threshold trade-offs and historical test reuse. The project is a research demonstration rather than an end-to-end clinical workflow.
