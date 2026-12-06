@@ -37,6 +37,24 @@ Median imputation for numeric features, most-frequent imputation for categories,
 
 See `results/comparison.csv` for all metrics, thresholds and confusion counts, `results/candidate_selection.csv` for both variants, and per-target prediction CSVs for reproducibility. ROC-AUC measures ranking, not accuracy. Average Precision depends strongly on positive prevalence. The results are for different endpoints and cohorts. In particular, the KAT-AKI dialysis model has only six test positives and very low precision; the composite F1-selected threshold has high false-positive burden. Do not claim clinical usefulness from high recall alone.
 
+### Reproduce the 14-day AKI progression evaluation
+
+After installing the quick-start requirements, run this command from the repository root.
+
+```bash
+python reproduce_aki_progression.py
+```
+
+The script refits the KAT-AKI preprocessing and weighted logistic regression on the 2,802 records in `data/real_train.csv`. It uses the ten features and decision threshold recorded in `models/aki_progression14.json`. The original training run selected the model variant and threshold on the separate 600-record validation split. This replay keeps those choices fixed.
+
+On the historical test split, the script checks each score and classification against `results/aki_progression14_predictions.csv`, then compares the metrics and confusion counts with `results/comparison.csv`. A mismatch exits with an error. It only reads the tracked artifacts.
+
+| Held-out records | Positives | ROC AUC | Average precision | F1 |
+| ---: | ---: | ---: | ---: | ---: |
+| 601 | 81 | 0.615681 | 0.190535 | 0.273859 |
+
+At the stored threshold of approximately 0.5453, the model identified 33 of 81 progression cases, missed 48, and flagged 127 of 520 negative cases. These results describe this previously examined test split.
+
 ## Files
 
 - `train.py`: cohort construction, preprocessing, training and evaluation
