@@ -30,3 +30,5 @@ Thumbs.db
 !.env.example
 secrets.json
 
+# Local research candidates
+/artifacts/aki_progression14/
